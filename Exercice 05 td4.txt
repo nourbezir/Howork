@@ -1,0 +1,134 @@
+<?php
+
+session_start();
+
+// Check authentication
+
+if (!isset($_SESSION['user_id']) ||
+    !isset($_SESSION['username']) ||
+    !isset($_SESSION['role'])) {
+
+    header("Location: login.php");
+    exit();
+}
+
+// Check role
+
+if ($_SESSION['role'] != 'Professor') {
+
+    if ($_SESSION['role'] == 'Student') {
+
+        header("Location: student.php");
+
+    } elseif ($_SESSION['role'] == 'Administrator') {
+
+        header("Location: admin.php");
+
+    } else {
+
+        header("Location: login.php");
+
+    }
+
+    exit();
+}
+
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Professor Session</title>
+</head>
+<body>
+
+<h1>Welcome Professor</h1>
+
+<h2>Session Management</h2>
+
+<p>You are authorized to access this page.</p>
+
+</body>
+</html>
+
+
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id']) ||
+    $_SESSION['role'] != 'Student') {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Welcome Student</h1>
+
+</body>
+</html>
+
+
+
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id']) ||
+    $_SESSION['role'] != 'Professor') {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Welcome Professor</h1>
+
+<a href="professor_session.php">Manage Sessions</a>
+
+</body>
+</html>
+
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id']) ||
+    $_SESSION['role'] != 'Administrator') {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Welcome Administrator</h1>
+
+</body>
+</html>
+
+
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id']) ||
+    $_SESSION['role'] != 'Administrator') {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Welcome Administrator</h1>
+
+</body>
+</html>
